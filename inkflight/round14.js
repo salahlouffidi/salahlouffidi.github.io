@@ -1,4 +1,4 @@
-// Round 14 « Le Monde d'Inkflight » — the whole game in one world, opened as soon as the site loads.
+// Round 14 « Le Monde d'Inkflight » — a selectable world in the round menu.
 // Five duos of Inkflight pilots (you and Youssef for Morocco, a bot partner) fight a battle royale over the Amazon forest,
 // the sea and its islands (as in Round 7) and a great stadium. Every pilot flies his engine and shoots from its tube:
 // assault rifle, sniper (lens) and Inkflight's own rocket. A storm circle closes; crates hold ammunition, first aid, smoke.
@@ -13,10 +13,10 @@ const GUNS14={ar:{name:'Fusil d’assaut',dmg:10,head:2,cd:.095,mag:30,rel:2.3,s
  rk:{name:'Roquette',dmg:75,head:1,cd:.8,mag:1,rel:2.2,speed:55,range:220,spread:.012,tight:.006,recoil:.04,zoom:1,blast:4.5}};
 const MAXHP14=220,STADE14={x:-95,z:-92,rx:22,rz:15},SEA14=150;
 const ISLES14=[{x:205,z:-70,r:16},{x:235,z:30,r:20},{x:275,z:-25,r:13}];
-let A14=null,UNIQUE14=!new URLSearchParams(location.search).get('round');
+let A14=null;
 function startRound14(){
  round=14;roundSelect.value='14';R4=null;keys.clear();drag=null;
- const q=new URLSearchParams(location.search),seed=Number(q.get('seed'))||(UNIQUE14?(Date.now()%100000):14),rng=rng10(seed);
+ const q=new URLSearchParams(location.search),seed=Number(q.get('seed'))||(Date.now()%100000),rng=rng10(seed);
  R12={amazon:true,autoplay:q.has('r12auto'),t:0,seed,rng,round:1,score:[0,0],players:[],bolts:[],smokes:[],blood:[],fx:[],feed:[],log:[],keys:new Set(),look:{dx:0,dy:0},touch:{},
   bell:{state:'home',x:0,y:-99,z:0},phase:'live',over:false,banner:{t:0,text:'Le Monde d’Inkflight · 5 duos · le dernier en vie gagne'},onKey:key14,scope:false,mark:null,grabWas:false,
   smk:[],nades:[],puffs:[],supp:0,hm:0,hitDir:[],sfx:0,amb:{next:2.5,mg:4},shake:0,rocks:[],mosq:[],cracks:[],orca:null,flash:0,bolt:null,cheer:.15,riders:[],
@@ -422,12 +422,5 @@ function sfx14(kind,dist=0,pan=0,delay=0){if(R12)R12.sfx=(R12.sfx||0)+1;if(typeo
  else if(kind==='splash'){nz(.9,1200,.4,.35*v,'lowpass');nz(1.4,400,.5,.25*v,'lowpass',.15)}
  else if(kind==='cheer'){for(let i=0;i<3;i++)nz(1.6,700+i*350,.8,.07*v*(R12?R12.cheer:1),'bandpass',i*.12)}
  else if(kind==='drum'){for(let i=0;i<4;i++)osc(95,55,.18,.35*v,i*.22)}}
-// ---------- the one game: no menu, the site opens straight into this world (the old rounds stay reachable with ?round=N) ----------
+// Round 14 is selected from the shared round menu, like every other round.
 {const b1=get('#weap14'),b2=get('#smoke14');if(b1)b1.onclick=()=>{if(R12&&R12.amazon)key14('weap')};if(b2)b2.onclick=()=>{if(R12&&R12.amazon)key14('smoke')}}
-if(UNIQUE14){roundSelect.value='14';get('#roundChoice').hidden=true;get('#exploreChoice').hidden=true;
- const m0=menu;menu=function(s){m0(s);get('#roundChoice').hidden=true;get('#exploreChoice').hidden=true};
- // the first touch or key turns the sound on (browsers need a gesture); the « Activer le son » button keeps its own toggle
- const wake=e=>{if(e&&e.target&&e.target.id==='sound'){off();return}off();try{if(!audioCtx)audioCtx=new AudioContext();if(audioCtx.state!=='running')audioCtx.resume().then(()=>{get('#sound').setAttribute('aria-pressed','true');get('#sound').textContent='Son activé'})}catch(err){}},
-  off=()=>{removeEventListener('pointerdown',wake);removeEventListener('keydown',wake)};
- addEventListener('pointerdown',wake);addEventListener('keydown',wake);
- addEventListener('load',()=>setTimeout(()=>{if(mode==='title')play()},60))}
