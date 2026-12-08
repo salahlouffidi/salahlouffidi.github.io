@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check the hostname of a payment link before you open it.">
+  <title>PayAware AI — Think before you pay</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">PayAware <span>AI</span></a>
+    <a href="https://devpost.com/software/payaware-ai">Project on Devpost</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Think before <em>you pay.</em></h1>
+      <p>Check where a payment link leads before opening it. This demo analyzes URL text and previews screenshots on your device.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="check-title">
+        <h2 id="check-title">Check a payment link</h2>
+        <form id="link-form">
+          <label for="payment-url">Payment or login URL</label>
+          <input id="payment-url" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://www.paypal.com/" required>
+          <button class="primary" type="submit">Analyze link</button>
+        </form>
+        <div class="examples" aria-label="Example links">
+          <button type="button" data-example="https://www.paypal.com/">PayPal example</button>
+          <button type="button" data-example="https://paypal.verify-payment.example/">Lookalike example</button>
+          <button type="button" data-example="http://merchant.example/checkout">HTTP example</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="briefing-title">
+        <h2 id="briefing-title">Link briefing</h2>
+        <div id="briefing" aria-live="polite">
+          <p id="verdict" class="verdict">Ready to check</p>
+          <p id="host" class="hostname" hidden></p>
+          <ul id="signals" hidden></ul>
+          <p id="guidance">Enter a URL or choose an example to see its hostname and security signals.</p>
+        </div>
+        <p class="note">Browser-only check. Links stay unopened and the result is guidance for your review.</p>
+      </section>
+    </div>
+
+    <ol class="journey" aria-label="Payment journey">
+      <li><strong>Merchant</strong><span>Check who you’re buying from.</span></li>
+      <li><strong>Destination</strong><span>Read the full hostname.</span></li>
+      <li><strong>Approval</strong><span>Confirm the recipient and total.</span></li>
+    </ol>
+
+    <details class="panel screenshot-panel">
+      <summary>Preview a screenshot or camera photo</summary>
+      <p>The image stays on this device. AI image analysis and PayPal Sandbox checkout require the local app and credentials.</p>
+      <div class="image-inputs">
+        <label>Choose screenshot<input id="image-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <label>Take a photo<input id="camera-file" type="file" accept="image/png,image/jpeg,image/webp" capture="environment"></label>
+      </div>
+      <p id="image-status" class="note" role="status">JPEG, PNG or WebP up to 10 MB.</p>
+      <img id="image-preview" alt="Selected image preview" hidden>
+      <button id="clear-image" type="button" hidden>Clear preview</button>
+    </details>
+  </main>
+
+  <footer>
+    <span>Built by LOUFFI · Independent project</span>
+    <a href="https://www.paypal.com/us/security/personal-fraud-prevention">PayPal’s browsing safety tips</a>
+  </footer>
+</body>
+</html>
