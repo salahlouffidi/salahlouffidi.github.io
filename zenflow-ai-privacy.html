@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZenFlow AI for Jira — Privacy Policy</title><style>body{font:17px/1.65 system-ui,sans-serif;max-width:780px;margin:40px auto;padding:0 24px;color:#182238}article{white-space:pre-wrap}a{color:#075da8}</style></head><body><main><article>ZenFlow AI for Jira: Privacy policy
+Effective date: 8 December 2026
+Developer: Salah Eddine Louffidi (LOUFFI)
+Contact: salahlouffidi@gmail.com
+
+What the app does
+ZenFlow AI is an Atlassian Forge app for Jira Cloud. It shows the open Jira issues assigned to the signed-in user as priority bubbles and lets the user keep an issue in focus, send it to a Later queue or archive it from their personal view.
+
+Jira data the app reads
+The app runs on Atlassian Forge and uses the read-only read:jira-work scope. It acts as the signed-in user and reads only the open issues assigned to that user that they are already allowed to see: issue key, summary, priority, due date and status. ZenFlow never creates, edits or deletes Jira issues.
+
+Where data is stored
+ZenFlow has no database of its own. Display settings and the user's Do Now, Later and Archive choices are kept in the browser's local storage. The storage key includes the Jira site identifier and the user's Atlassian account ID, and the stored choices include issue keys. This data stays in the browser until the user clears the site data.
+Issue details and AI suggestions are held only in the open page's memory and are not saved.
+
+Optional AI suggestions (TypeSafe Jev)
+AI analysis runs only when the app owner has enabled it and a user clicks Analyze with Jev on one issue. The Forge backend first re-checks that the issue is assigned to the user and visible to them. It then sends that issue's summary, priority and due date, plus the current date, to TypeSafe (api.typesafe.ai) over HTTPS. It does not send the issue description, comments, attachments, issue key or any Atlassian account identifier.
+Issue summaries can contain business or personal information, so only request analysis for issues your organization allows to be processed by an external AI service. TypeSafe processes these requests under its own terms and privacy policy:
+https://typesafe.ai/legal/privacy-policy
+AI suggestions are advisory. The user always decides what to do.
+
+Atlassian
+The app is hosted on Atlassian's Forge platform. Atlassian's processing is covered by its own privacy policy:
+https://www.atlassian.com/legal/privacy-policy
+
+What the app does not do
+No analytics, no advertising, no tracking, no sale or sharing of data for marketing, and no data sent anywhere except Atlassian and, on request, TypeSafe as described above.
+
+Your rights and deletion
+To delete data kept by ZenFlow, clear your browser's site data for your Jira site. You can also uninstall the app from Jira at any time. For questions, access or deletion requests, email salahlouffidi@gmail.com. Requests are answered within 30 days.
+
+Security
+API credentials are stored as encrypted Forge environment variables and are never sent to the browser. All network traffic uses HTTPS. No method of storage or transmission is completely secure.
+
+Changes
+This policy may be updated when the app changes. The effective date above shows the latest version.
+</article></main></body></html>
