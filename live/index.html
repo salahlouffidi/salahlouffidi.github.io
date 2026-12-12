@@ -6,43 +6,60 @@
 <title>LOUFFI · Live broadcast</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#103333,transparent 62%),#070c10;color:white;font:16px system-ui;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
-main{width:min(100%,1060px)}
-header,footer{display:flex;align-items:center;justify-content:space-between;padding:16px}
-strong{font:italic 900 24px Arial;letter-spacing:-1px}
-span{color:#68ffcc;font:bold 12px system-ui;letter-spacing:2px}
-section{background:black;aspect-ratio:16/9;width:100%;position:relative;overflow:hidden;border-radius:12px}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
-button{font:600 15px system-ui;color:white;background:#19252c;border:1px solid #35434a;border-radius:24px;padding:0 18px;min-height:46px;cursor:pointer}
-#expand{background:#68ffcc;color:#061814}
-main.wide{position:fixed;inset:0;width:100%;background:black;display:flex;flex-direction:column}
-.wide header{display:none}
-.wide section{flex:1;min-height:0}
-@media(max-width:600px){section{border-radius:0}}
-@media(orientation:landscape) and (max-height:540px){
-header{display:none}section{width:min(100vw,177.77dvh);margin:auto;border-radius:0}
-}
+body{margin:0;background:black;color:white;font:2vw Arial,sans-serif;overflow:hidden}
+iframe{display:block;position:absolute;border:0;inset:0;top:0;left:0;width:100%;height:100%}
+nav{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#0d1725f5;padding:1.6vw 2vw;border-radius:1.4vw;white-space:nowrap;text-align:center}
+strong{display:block;font:bold 1.55vw Arial;letter-spacing:.18em;color:#76ffda;margin-bottom:1.4vw}
+button{font:600 2vw Arial;padding:1vw 1.6vw;margin:0 .55vw;border:none;border-radius:.7vw;background:#263449;color:white}
+button:focus,button:hover{background:#76ffda;color:#071821;outline:.24vw solid white;outline-offset:.3vw}
 </style>
 <main>
-<header><strong>LOUFFI</strong><span>● LIVE TV</span></header>
-<section>
-<iframe title="Live broadcast" sandbox="allow-scripts allow-same-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen scrolling="no" src="https://912acsss8af382.siiir.online/playerv5.php?match=4750755&amp;key=9f39972b67d6ce22189507d008acwc26"></iframe>
-</section>
-<footer><button id="reload">↻ Reload</button><button id="expand">⛶ Full screen</button></footer>
+<iframe tabindex="0" title="Live broadcast" sandbox="allow-scripts allow-same-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen scrolling="no" src="https://912acsss8af382.siiir.online/playerv5.php?match=4750755&amp;key=9f39972b67d6ce22189507d008acwc26"></iframe>
+<nav aria-label="TV controls">
+<strong>LOUFFI TV</strong>
+<button id="watch" autofocus>Watch</button>
+<button id="full">Full screen</button>
+<button id="reload">Reload</button>
+</nav>
 </main>
 <script>
-const main=document.querySelector('main'), frame=document.querySelector('iframe');
-const expand=document.querySelector('#expand');
-document.querySelector('#reload').onclick=()=>{frame.src=frame.src};
-function toggleView(){
-  expand.textContent=main.classList.toggle('wide')?'Exit full screen':'⛶ Full screen';
+const frame=document.querySelector('iframe'), menu=document.querySelector('nav');
+const buttons=Array.from(menu.querySelectorAll('button'));
+let selected=0, timer;
+function show(i){
+  selected=(i+buttons.length)%buttons.length;
+  menu.hidden=false;
+  buttons[selected].focus();
+  clearTimeout(timer);
+  timer=setTimeout(watch,5000);
 }
-expand.onclick=async()=>{
-  if(!frame.requestFullscreen || main.classList.contains('wide')) return toggleView();
-  try{await frame.requestFullscreen()}catch{toggleView()}
+function watch(){
+  clearTimeout(timer);
+  menu.hidden=true;
+  frame.focus();
+}
+buttons[0].onclick=watch;
+buttons[1].onclick=()=>{
+  const root=document.documentElement;
+  if(document.fullscreenElement) document.exitFullscreen();
+  else if(root.requestFullscreen) root.requestFullscreen().catch(()=>{});
+  watch();
 };
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape' && main.classList.contains('wide')) toggleView();
+document.addEventListener('fullscreenchange',()=>{
+  buttons[1].textContent=document.fullscreenElement?'Exit full screen':'Full screen';
 });
+buttons[2].onclick=()=>{frame.src=frame.src;show(0)};
+document.addEventListener('keydown',e=>{
+  const key=e.keyCode;
+  if(![19,20,21,22,23,13,37,38,39,40,27,66].includes(key)) return;
+  e.preventDefault();
+  if(menu.hidden || key===27) return show(0);
+  if([13,23,66].includes(key)) buttons[selected].click();
+  else show(selected+([37,38,19,21].includes(key)?-1:1));
+});
+buttons.forEach((b,i)=>b.addEventListener('focus',()=>{selected=i}));
+frame.addEventListener('focus',()=>{menu.hidden=true});
+window.addEventListener('focus',()=>{if(document.activeElement!==frame) show(0)});
+show(0);
 </script>
 </html>
