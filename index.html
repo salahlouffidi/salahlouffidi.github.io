@@ -1,85 +1,128 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>LOUFFI EDITION — Official Website</title>
-  <meta name="description" content="LOUFFI EDITION — independent creator of original mobile games and creative digital experiences. Discover ARMASNAKE — LOUFFI EDITION.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/favicon.png">
-  <meta property="og:title" content="LOUFFI EDITION — Official Website">
-  <meta property="og:description" content="Original mobile games and creative digital experiences. Discover ARMASNAKE — LOUFFI EDITION.">
-  <meta property="og:image" content="https://salahlouffidi.github.io/favicon.png">
-  <meta property="og:url" content="https://salahlouffidi.github.io/">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="LOUFFI EDITION — Official Website">
-  <meta name="twitter:description" content="Original mobile games and creative digital experiences.">
-  <meta name="twitter:image" content="https://salahlouffidi.github.io/favicon.png">
-  <style>
-    :root { color-scheme: dark; --bg:#0b1020; --panel:#141d32; --text:#f4f7fb; --muted:#aab6cc; --accent:#7dd3fc; --line:#293550; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(ellipse at top,#182a4b 0%,var(--bg) 55%); color:var(--text); line-height:1.6; }
-    .wrap { width:min(100% - 36px,1000px); margin:auto; }
-    header { padding:28px 0; display:flex; align-items:center; gap:14px; border-bottom:1px solid var(--line); }
-    .logo { width:48px; height:48px; border-radius:15px; display:grid; place-items:center; background:#fff; color:#0b5cab; font-weight:900; letter-spacing:-.06em; font-size:19px; }
-    .brand { font-size:16px; font-weight:850; letter-spacing:.12em; }
-    .subbrand { color:var(--muted); font-size:12px; letter-spacing:.16em; }
-    main { padding:76px 0 50px; }
-    .eyebrow { color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; }
-    h1 { max-width:800px; font-size:clamp(42px,8vw,78px); line-height:1.02; letter-spacing:-.055em; margin:18px 0 22px; }
-    h1 span { color:var(--accent); }
-    .intro { max-width:680px; color:var(--muted); font-size:18px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    .btn { display:inline-block; text-decoration:none; padding:12px 18px; border-radius:12px; font-weight:750; border:1px solid var(--line); color:var(--text); }
-    .btn.primary { background:var(--accent); color:#08111e; border-color:var(--accent); }
-    .game { margin:28px 0 0; padding:28px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(135deg,rgba(125,211,252,.11),rgba(20,29,50,.94)); }
-    .game h2 { margin:8px 0; font-size:clamp(24px,5vw,34px); line-height:1.15; }
-    .tag { display:inline-block; border:1px solid #46607d; color:#c2eaff; border-radius:999px; padding:4px 10px; font-size:12px; }
-    section { padding:28px 0; }
-    h3 { margin:0 0 8px; font-size:20px; }
-    p { margin:8px 0; }
-    .muted { color:var(--muted); }
-    footer { padding:24px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
-    a { color:var(--accent); }
-    @media (max-width:560px) { main { padding-top:48px; } .game { padding:20px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIRAT, LOUFFI Edition</title>
+<meta name="description" content="GIRAT is an iPhone game about a horse with a very long neck and 24 surreal worlds. By LOUFFI. Coming soon to the App Store.">
+<meta name="theme-color" content="#04343f">
+<link rel="icon" href="/girat/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/girat/icon.png">
+<link rel="canonical" href="https://salahlouffidi.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GIRAT, LOUFFI Edition">
+<meta property="og:description" content="One horse with a very long neck. 24 surreal worlds. Coming soon for iPhone.">
+<meta property="og:image" content="https://salahlouffidi.github.io/girat/share.jpg">
+<meta property="og:url" content="https://salahlouffidi.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/girat/hero.webp" as="image">
+<style>
+@font-face{font-family:Chakra;font-weight:700;src:url(/girat/chakra-petch-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jakarta;font-weight:500;src:url(/girat/plus-jakarta-sans-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jakarta;font-weight:700;src:url(/girat/plus-jakarta-sans-700.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--sea:#04343f;--deep:#032730;--hide:#6a2a15;--gold:#ffcb52;--ink:#fff6e6;--soft:#bfe0de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--sea);color:var(--ink);font:500 17px/1.6 Jakarta,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:Chakra,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(28px,3.4vw,42px)}h3{font-size:20px}
+p{margin:.7em 0 0;max-width:60ch}
+a{color:var(--gold)}a:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.hero{position:relative;overflow:hidden;padding:0 max(5vw,16px);min-height:min(820px,100svh);display:grid;align-items:center;background:radial-gradient(90% 90% at 78% 45%,#0c8f95 0,#066070 38%,var(--sea) 74%)}
+.hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4vw;align-items:center}
+.art{align-self:end;height:min(820px,100svh);background:url(/girat/hero.webp) 50% 22%/cover;-webkit-mask:linear-gradient(90deg,#0000,#000 16% 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16% 84%,#0000)}
+.logo{width:min(520px,100%);height:auto;margin:0 0 22px -8px}
+.lead{color:var(--soft);font-size:19px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--gold);color:#3a1606;border-bottom:4px solid #c98514}
+.row{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:26px}
+.soon{font-weight:700}
+.worlds{background:var(--deep)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin-top:34px;padding:0;list-style:none}
+.strip img{width:100%;height:auto;aspect-ratio:10/11;object-fit:cover;border-radius:14px}
+.strip h3{margin-top:14px}.strip p{margin-top:4px;color:var(--soft);font-size:16px;line-height:1.45}
+.play{background:var(--hide)}
+.play .in,.film .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,6vw,80px);align-items:center}
+dl{margin:0;display:grid;gap:0}
+dl div{display:grid;grid-template-columns:9.5rem 1fr;gap:18px;padding:16px 0;border-top:1px solid #ffffff2e}
+dl div:first-child{border-top:0}
+dt{font:700 20px/1.3 Chakra,sans-serif;color:var(--gold)}dd{margin:0}
+.film .in{grid-template-columns:minmax(0,330px) minmax(0,1fr)}
+.film video{width:100%;height:auto;object-fit:cover;aspect-ratio:886/1920;border-radius:26px;background:#021a20;box-shadow:0 24px 60px #0008}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px clamp(24px,5vw,64px);margin:34px 0 0;padding:0;list-style:none}
+.nums b{display:block;font:700 clamp(40px,6vw,76px)/1 Chakra,sans-serif;color:var(--gold)}
+footer{background:var(--deep)}
+footer .in{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}
+footer p{margin:.3em 0 0}footer small{display:block;font-size:14px;color:var(--soft);flex-basis:100%}
+footer a{display:inline-block;padding:8px 0}
+@media(max-width:820px){
+.hero{padding:0 0 44px;min-height:0;background:var(--sea)}
+.hero .in{display:block}
+.art{align-self:stretch;height:min(118vw,620px);background-position:50% 14%;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.copy{padding:0 max(5vw,16px);margin-top:-54px;position:relative}
+.hero .in{display:flex;flex-direction:column-reverse;gap:0;align-items:stretch}
+.strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+.play .in,.film .in{grid-template-columns:minmax(0,1fr)}
+.film video{max-width:300px;margin:auto}.film .txt{order:-1}
+dl div{grid-template-columns:7.2rem 1fr;gap:12px}
+}
+@media(max-width:380px){.nums{gap:12px 18px}}
+</style>
 </head>
 <body>
-  <header class="wrap">
-    <div class="logo" aria-hidden="true">SL</div>
-    <div><div class="brand">LOUFFI EDITION</div><div class="subbrand">INDEPENDENT GAME STUDIO</div></div>
-  </header>
-  <main class="wrap">
-    <div class="eyebrow">Welcome to the official website</div>
-    <h1>Games made with <span>imagination.</span></h1>
-    <p class="intro">LOUFFI EDITION is an independent creative project focused on original mobile games, arcade adventures, and digital experiences built to be fun to play.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.aistudio.armadilloescape.xwqrpz">Play ARMASNAKE on Google Play</a>
-      <a class="btn" href="mailto:salahlouffidi@gmail.com">Contact</a>
-    </div>
-    <article class="game">
-      <span class="tag">MOBILE ARCADE GAME</span>
-      <h2>ARMASNAKE — LOUFFI EDITION</h2>
-      <p class="muted">Explore, collect fruit, survive dangerous encounters, and activate OVERDRIVE in an arcade adventure starring an armadillo.</p>
-      <p><a href="https://play.google.com/store/apps/details?id=com.aistudio.armadilloescape.xwqrpz">View on Google Play →</a></p>
-    </article>
-    <section>
-      <h3>About LOUFFI EDITION</h3>
-      <p class="muted">An independent creator brand for games and creative digital projects. More experiences will be shared here as they become available.</p>
-    </section>
-    <section>
-      <h3>Contact & support</h3>
-      <p class="muted">For support, feedback, or business inquiries, email <a href="mailto:salahlouffidi@gmail.com">salahlouffidi@gmail.com</a>.</p>
-    </section>
-    <section>
-      <h3>Privacy</h3>
-      <p class="muted">Read our <a href="https://salahlouffidi.github.io/privacy-policy.html">Privacy Policy</a>.</p>
-    </section>
-  </main>
-  <footer><div class="wrap">© <span id="year">2026</span> LOUFFI EDITION. All rights reserved.</div></footer>
+<main>
+<section class="hero"><div class="in">
+<div class="copy">
+<img class="logo" src="/girat/logo.webp" width="1120" height="360" alt="GIRAT, LOUFFI Edition">
+<h1>Ride a horse with a very long neck</h1>
+<p class="lead">24 surreal worlds, one road, and a horse who does not always behave. Race the sky, stop the time, wake a neon city.</p>
+<div class="row"><a class="btn" href="#film">Watch the 30-second video</a><span class="soon">Coming soon for iPhone</span></div>
+</div>
+<div class="art" role="img" aria-label="GIRAT winks and jumps out of a turquoise portal, beside a walkie-talkie wearing a red hat"></div>
+</div></section>
+
+<section class="band worlds"><div class="in">
+<h2>Every round is a new world</h2>
+<p>Each one has its own rules, its own challenges and its own way to surprise you. Here are eight of the 24.</p>
+<ul class="strip">
+<li><img loading="lazy" src="/girat/world-1.webp" width="600" height="660" alt="A winged horse racing past purple crystals in space"><h3>Race across the sky</h3><p>Grow wings and fight for first place among the stars.</p></li>
+<li><img loading="lazy" src="/girat/world-3.webp" width="600" height="660" alt="A winged horse riding toward a giant shell and a waterfall"><h3>Ride through giant shells</h3><p>Follow the Shell Road to the giant tree.</p></li>
+<li><img loading="lazy" src="/girat/world-7.webp" width="600" height="660" alt="A flooded city street at night with mirrors standing in the water"><h3>Break into 8 cities</h3><p>Jump from one city to the next through paper doors.</p></li>
+<li><img loading="lazy" src="/girat/world-12.webp" width="600" height="660" alt="A row of giant coloured dominoes on a tablecloth"><h3>Race the dominoes</h3><p>Tip the first one, then beat them all to the bell.</p></li>
+<li><img loading="lazy" src="/girat/world-14.webp" width="600" height="660" alt="A horse running over deep blue sea waves"><h3>Dive for the sun</h3><p>The whale has eaten it. Bring back the pieces.</p></li>
+<li><img loading="lazy" src="/girat/world-18.webp" width="600" height="660" alt="A giant tiger head floating over a golden field, its tail like a road"><h3>Get thrown into the sky</h3><p>A tiger, a very long tail, and you.</p></li>
+<li><img loading="lazy" src="/girat/world-20.webp" width="600" height="660" alt="A pale blue world of still gears and hourglasses"><h3>Stop the time</h3><p>Everything stands still. Only you can move.</p></li>
+<li><img loading="lazy" src="/girat/world-21.webp" width="600" height="660" alt="A huge glass on a table over a green lagoon"><h3>Make the glass sing</h3><p>Touch the giant glasses and wake the butterflies.</p></li>
+</ul>
+</div></section>
+
+<section class="band play"><div class="in">
+<div><h2>Easy to start, hard to tame</h2>
+<p>Play with two thumbs. Win three braids in every world: finish it, finish it without losing a heart, and finish it fast.</p></div>
+<dl>
+<div><dt>Steer</dt><dd>Turn the wheel with your left thumb. His neck bends and his mane flies.</dd></div>
+<div><dt>Boost</dt><dd>Hold it to gallop faster. Carrots give him the power.</dd></div>
+<div><dt>Fight</dt><dd>Hold it and his neck becomes a storm.</dd></div>
+<div><dt>Go crazy</dt><dd>Eat three carrots in a row and ram everything in your way.</dd></div>
+<div><dt>Grow wings</dt><dd>Find the winged fruit and take off.</dd></div>
+</dl>
+</div></section>
+
+<section class="band film" id="film"><div class="in">
+<video controls playsinline preload="none" poster="/girat/poster.webp" width="540" height="1170" aria-label="GIRAT video, 30 seconds, with music"><source src="/girat/girat.mp4" type="video/mp4"></video>
+<div class="txt"><h2>See him run</h2>
+<p>Real scenes from the game, with its own song, TULPAR.</p>
+<ul class="nums"><li><b>24</b>worlds</li><li><b>105</b>challenges</li><li><b>72</b>braids to win</li></ul>
+<p>Plays offline. No account and no ads. GIRAT collects no data.</p></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<div><h3>Help and contact</h3><p>A problem, a question or an idea? Write to<br><a href="mailto:salahlouffidi@gmail.com?subject=GIRAT">salahlouffidi@gmail.com</a></p></div>
+<div><h3>Privacy</h3><p><a href="/girat-privacy.html">GIRAT privacy policy</a></p></div>
+<small>© 2026 Salah Eddine Louffidi (LOUFFI). All rights reserved. iPhone and App Store are trademarks of Apple Inc.</small>
+</div></footer>
 </body>
 </html>
